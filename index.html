@@ -930,10 +930,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--earth);outline-offs
           <span>[Vineyard address]<br>Glazebury, Greater Manchester<br>Close to the Cheshire border</span>
         </div>
         <div style="display:flex;gap:12px;align-items:center;color:var(--ink);">
-          <span style="color:var(--earth-dark);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
-          <a href="mailto:hello@twobridgesvineyard.co.uk">hello@twobridgesvineyard.co.uk</a>
-        </div>
-        <div style="display:flex;gap:12px;align-items:center;color:var(--ink);">
           <span style="color:var(--earth-dark);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
           <span>[Your phone number]</span>
         </div>
@@ -950,24 +946,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--earth);outline-offs
     </div>
 
     <div class="reveal-item" style="transition-delay:120ms;flex:1;min-width:300px;">
-      <div class="card"><div class="card-body">
+      <div class="card" id="message-us"><div class="card-body">
         <h3 style="margin-bottom:16px;">Send us a message</h3>
-        <div style="display:flex;flex-direction:column;gap:16px;">
+        <form id="contact-form" novalidate style="display:flex;flex-direction:column;gap:16px;">
           <div>
             <label for="ct-name">Name</label>
-            <input id="ct-name" type="text" placeholder="Your name">
+            <input id="ct-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
           </div>
           <div>
             <label for="ct-email">Email</label>
-            <input id="ct-email" type="email" placeholder="you@example.com">
+            <input id="ct-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
           <div>
             <label for="ct-msg">Message</label>
-            <textarea id="ct-msg" rows="5" placeholder="How can we help?"></textarea>
+            <textarea id="ct-msg" name="message" rows="5" placeholder="How can we help?" required></textarea>
           </div>
-          <a href="mailto:hello@twobridgesvineyard.co.uk" class="btn btn-primary">Send enquiry</a>
-          <p style="font-size:13px;color:var(--muted);margin:0;">This opens an email to us &mdash; we&rsquo;ll reply as soon as we can.</p>
-        </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p id="contact-status" role="status" aria-live="polite" style="font-size:14px;color:var(--ink);margin:0;min-height:1px;"></p>
+        </form>
       </div></div>
     </div>
   </div>
@@ -1020,7 +1016,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--earth);outline-offs
         <div style="text-transform:uppercase;letter-spacing:2px;font-size:12px;color:var(--stone);font-weight:600;margin-bottom:16px;">Get in touch</div>
         <div style="display:flex;flex-direction:column;gap:13px;font-size:14.5px;">
           <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:var(--stone);flex:0 0 auto;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Glazebury, Greater Manchester<br>Close to the Cheshire border</span></div>
-          <div style="display:flex;gap:11px;align-items:center;"><span style="color:var(--stone);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><a href="mailto:hello@twobridgesvineyard.co.uk">hello@twobridgesvineyard.co.uk</a></div>
+          <div style="display:flex;gap:11px;align-items:center;"><span style="color:var(--stone);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><a href="#contact-form">Contact us</a></div>
           <div style="display:flex;gap:11px;align-items:center;"><span style="color:var(--stone);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></span><a href="https://www.instagram.com/twobridgesvineyard/">Instagram</a></div>
           <div style="display:flex;gap:11px;align-items:center;"><span style="color:var(--stone);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></span><a href="https://www.facebook.com/twobridgesvineyard">Facebook</a></div>
         </div>
@@ -1081,6 +1077,7 @@ document.querySelectorAll("img[data-img]").forEach(function(el){ el.src = IMG[el
     'visit': { view: 'visit' },
     'gift-vouchers': { view: 'visit', anchor: 'vouchers' },
     'contact': { view: 'contact' },
+    'contact-form': { view: 'contact', anchor: 'message-us' },
     'book-a-tasting': { view: 'book-a-tasting' }
   };
   var NAV_FOR = { 'home': '#home', 'our-story': '#our-story', 'our-wines': '#our-wines', 'visit': '#visit', 'contact': '#contact', 'book-a-tasting': '#visit' };
@@ -1143,8 +1140,20 @@ document.querySelectorAll("img[data-img]").forEach(function(el){ el.src = IMG[el
     a.insertAdjacentElement('afterend', msg);
     a.addEventListener('click', function(e){
       e.preventDefault();
-      msg.textContent = 'Online gift vouchers are coming soon. Email hello@twobridgesvineyard.co.uk to buy one now.';
+      msg.textContent = 'Online gift vouchers are coming soon.';
     });
+  });
+
+
+  /* ---------- contact form (inbox not connected yet) ---------- */
+  var cf = document.getElementById('contact-form');
+  if (cf) cf.addEventListener('submit', function(e){
+    e.preventDefault();
+    var st = document.getElementById('contact-status');
+    var name = cf.querySelector('#ct-name').value.trim(), email = cf.querySelector('#ct-email').value.trim(), msg = cf.querySelector('#ct-msg').value.trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !msg) { st.style.color = '#9A3412'; st.textContent = 'Please add your name, a valid email address and a message.'; return; }
+    st.style.color = 'var(--ink)';
+    st.textContent = 'Our message form is being set up, so this hasn\u2019t been sent yet. Please message us on Facebook in the meantime.';
   });
 
   /* ---------- Our Story gallery + lightbox ---------- */
